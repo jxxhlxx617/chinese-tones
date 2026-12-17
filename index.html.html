@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>처음 만나는 중국어 성조 | 四声 배우기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&display=swap">
+  <style>
+:root {
+  --bg: #f6f6fa;
+  --card: #ffffff;
+  --text: #1c1c28;
+  --muted: #6b6b7d;
+  --line: #e4e4ee;
+  --accent: #5b4fd6;
+  --accent-soft: #eeecfd;
+  --t1: #e5484d;
+  --t2: #f08c00;
+  --t3: #2f9e44;
+  --t4: #1c7ed6;
+  --ok-bg: #ebfbee;
+  --no-bg: #fff4e6;
+  --radius: 18px;
+  --zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 헤더 & 진행 표시 ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(246, 246, 250, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { max-width: 880px; margin: 0 auto; padding: 12px 20px 10px; }
+.brand { font-family: var(--zh); font-weight: 700; color: var(--accent); }
+.brand span { font-family: Pretendard, sans-serif; color: var(--text); margin-left: 6px; }
+.steps { display: flex; gap: 4px; margin-top: 8px; }
+.steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); transition: background .3s; }
+.steps span.done { background: var(--accent); }
+.steps span.now { background: #a79ff0; }
+.step-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+main { max-width: 880px; margin: 0 auto; padding: 24px 20px 96px; }
+
+/* ---------- 공통 ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 16px;
+}
+h1 { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+h2 { font-size: 22px; margin: 0 0 12px; }
+h3 { font-size: 17px; margin: 18px 0 8px; }
+h3:first-child { margin-top: 0; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.center { justify-content: center; }
+.zh { font-family: var(--zh); }
+b.accent { color: var(--accent); }
+
+.btn {
+  appearance: none; border: none;
+  background: var(--accent); color: #fff;
+  font: inherit; font-weight: 600;
+  padding: 12px 22px; border-radius: 12px;
+  cursor: pointer; transition: transform .1s, opacity .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.small { padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+
+input[type=text], textarea {
+  width: 100%; font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: #fff;
+}
+input[type=text]:focus, textarea:focus { outline: none; border-color: var(--accent); }
+textarea { min-height: 90px; resize: vertical; }
+
+.banner {
+  background: var(--no-bg); border: 1px solid #ffd8a8;
+  padding: 12px 16px; border-radius: 12px;
+  margin-bottom: 16px; font-size: 14px;
+}
+
+/* ---------- 시작 화면 ---------- */
+.hero { text-align: center; padding: 36px 26px; }
+.hero-hanzi { font-family: var(--zh); font-size: 46px; letter-spacing: 12px; margin-bottom: 8px; }
+.hero-hanzi span:nth-child(1) { color: var(--t1); }
+.hero-hanzi span:nth-child(2) { color: var(--t2); }
+.hero-hanzi span:nth-child(3) { color: var(--t3); }
+.hero-hanzi span:nth-child(4) { color: var(--t4); }
+.goals { text-align: left; display: inline-block; margin: 8px 0 0; padding-left: 20px; }
+
+/* ---------- 음높이 그래프 ---------- */
+.contour { width: 100%; max-width: 160px; height: auto; display: block; margin: 0 auto; }
+.contour .grid { stroke: #ececf4; stroke-width: 1; }
+.contour .lvl { font-size: 8px; fill: #b4b4c4; }
+.contour path.tone { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.contour path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s ease forwards; }
+.contour.mini { max-width: 54px; }
+.contour.mini path.tone { stroke-width: 10; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- ma 카드 / 성조 카드 ---------- */
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 680px) { .grid4, .grid2 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .grid2 { grid-template-columns: 1fr; } }
+
+.ma-card {
+  border: 2px solid var(--line); border-radius: 16px;
+  padding: 14px 10px; text-align: center; cursor: pointer;
+  background: #fff; font: inherit; color: inherit;
+  transition: border-color .2s, transform .1s;
+}
+.ma-card:hover { transform: translateY(-2px); }
+.hanzi { font-family: var(--zh); font-size: 44px; line-height: 1.2; }
+.pinyin { font-size: 20px; font-weight: 700; }
+.meaning { font-size: 14px; color: var(--muted); }
+
+.tone-card { border: 2px solid var(--line); border-radius: 16px; padding: 18px; background: #fff; }
+.tone-card .tone-head { display: flex; align-items: baseline; justify-content: space-between; }
+.tone-card .tone-name { font-size: 22px; font-weight: 800; }
+.tone-card .tone-mark { font-size: 30px; font-weight: 800; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 4px 12px; font: inherit; font-size: 15px; cursor: pointer;
+}
+.chip .zh { font-size: 17px; margin-right: 4px; }
+.chip:hover { border-color: var(--accent); }
+
+.say-btn {
+  border: none; background: var(--accent-soft); color: var(--accent);
+  border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600;
+  cursor: pointer;
+}
+
+.pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.pair .ma-card { min-width: 150px; }
+
+.check-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.opt {
+  text-align: left; border: 1.5px solid var(--line); background: #fff;
+  border-radius: 12px; padding: 12px 14px; font: inherit; cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.correct { border-color: var(--t3); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--t1); background: #fff0f0; }
+.opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- 퀴즈 ---------- */
+.quiz-head { display: flex; justify-content: space-between; align-items: baseline; }
+.q-body { text-align: center; padding: 18px 0 22px; }
+.q-prompt { font-size: 18px; font-weight: 600; }
+.play-big {
+  width: 96px; height: 96px; border-radius: 50%;
+  border: none; background: var(--accent); color: #fff;
+  font-size: 40px; cursor: pointer; box-shadow: 0 8px 24px rgba(91, 79, 214, .3);
+  transition: transform .1s;
+}
+.play-big:active { transform: scale(.95); }
+.pinyin-big { font-size: 56px; font-weight: 700; letter-spacing: 2px; }
+.sandhi-word { font-family: var(--zh); font-size: 48px; }
+
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 520px) { .choices { grid-template-columns: repeat(2, 1fr); } }
+.choice {
+  border: 2px solid var(--line); background: #fff; border-radius: 14px;
+  padding: 10px 6px 12px; cursor: pointer; font: inherit; font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: border-color .15s, background .15s;
+}
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice:disabled { cursor: default; color: inherit; }
+.choice.correct { border-color: var(--t3); background: var(--ok-bg); }
+.choice.wrong { border-color: var(--t1); background: #fff0f0; }
+.choice.picked { border-color: var(--accent); background: var(--accent-soft); }
+
+.feedback { margin-top: 18px; padding: 18px; border-radius: 14px; }
+.feedback.ok { background: var(--ok-bg); }
+.feedback.no { background: var(--no-bg); }
+.feedback .reveal { display: flex; gap: 14px; align-items: baseline; justify-content: center; margin: 8px 0; flex-wrap: wrap; }
+.compare { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.compare > div { text-align: center; font-size: 14px; }
+.compare .contour { max-width: 110px; }
+
+/* ---------- 성조 변화 ---------- */
+.rule { border-left: 5px solid var(--accent); padding: 4px 0 4px 16px; margin: 14px 0; }
+.rule .formula { font-size: 18px; font-weight: 700; }
+.ex-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.ex {
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 14px;
+  background: #fff; cursor: pointer; font: inherit; text-align: left;
+}
+.ex:hover { border-color: var(--accent); }
+.ex .zh { font-size: 22px; margin-right: 6px; }
+.ex small { color: var(--muted); display: block; }
+.strike { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- 소감 ---------- */
+.scale { display: flex; gap: 8px; flex-wrap: wrap; }
+.scale button {
+  flex: 1; min-width: 56px; border: 1.5px solid var(--line); background: #fff;
+  border-radius: 12px; padding: 10px 4px; font: inherit; cursor: pointer;
+}
+.scale button.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.scale-labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* ---------- 결과 ---------- */
+.scores { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.score-box { background: var(--accent-soft); border-radius: 16px; padding: 14px 22px; text-align: center; min-width: 130px; }
+.score-box .num { font-size: 34px; font-weight: 800; color: var(--accent); }
+.arrow { font-size: 28px; color: var(--muted); }
+.bars { margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 54px 1fr 54px; gap: 10px; align-items: center; margin: 8px 0; }
+.bar-track { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 7px; transition: width .8s ease; }
+.summary-list { padding-left: 20px; margin: 0; }
+.summary-list li { margin: 4px 0; }
+
+/* ---------- 저장 상태 ---------- */
+.save-status {
+  position: fixed; right: 16px; bottom: 16px;
+  font-size: 13px; padding: 6px 14px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+}
+.save-status.ok { color: var(--t3); }
+.save-status.err { color: var(--t1); }
+.save-status.off { color: var(--t2); }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">声调 <span>처음 만나는 중국어 성조</span></div>
+      <div class="steps" id="steps"></div>
+      <div class="step-label" id="stepLabel"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="saveStatus" class="save-status" hidden></div>
+
+  <!-- Supabase JS 라이브러리 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- 연결 설정 -->
+  <script>
+    // ================================================================
+    // Supabase 연결 설정: 내 config.js의 두 줄을 그대로 복사해 바꿔 넣기
+    // (publishable key만 사용, secret key는 절대 넣지 않기)
+    // ================================================================
+    window.APP_CONFIG = {
+      SUPABASE_URL: "https://dvnewpmeuuwjmbyvzijm.supabase.co",
+      SUPABASE_KEY: "sb_publishable_GDw1JlzhCWGHvjkWg2Zw4g_SNNNtqJb",
+      TABLE: "tone_responses"
+    };
+  </script>
+  <!-- 수업 프로그램 -->
+  <script>
+/* =====================================================================
+   처음 만나는 중국어 성조 (중국어 첫 학습자용 온라인 수업)
+   - 개념 학습 → 듣기/보기 연습 → 성조 변화 규칙 → 확인 퀴즈 → 소감
+   - 학습자의 모든 응답을 Supabase(tone_responses 테이블)에 기록
+   ===================================================================== */
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     1. 학습 내용 데이터
+     ------------------------------------------------------------------ */
+  const TONES = {
+    1: { name: '1성', mark: 'ˉ', color: '#e5484d',
+         desc: '높고 평평하게 쭉 유지해요.',
+         tip: '노래할 때 "솔~" 정도의 높은 음을 끝까지 같은 높이로 길게 내요. 병원에서 "아~" 하고 입을 벌릴 때처럼요.',
+         ex: [['妈', 'mā', '엄마'], ['书', 'shū', '책'], ['天', 'tiān', '하늘']] },
+    2: { name: '2성', mark: 'ˊ', color: '#f08c00',
+         desc: '중간 높이에서 위로 쭉 올라가요.',
+         tip: '"뭐?" 하고 놀라서 되물을 때처럼 끝을 끌어올려요.',
+         ex: [['茶', 'chá', '차'], ['人', 'rén', '사람'], ['学', 'xué', '배우다']] },
+    3: { name: '3성', mark: 'ˇ', color: '#2f9e44',
+         desc: '낮게 내려갔다가 다시 올라와요.',
+         tip: '"아~ 그렇구나" 하고 깊이 끄덕일 때처럼 목소리를 바닥까지 눌렀다 올려요. 단어 중간에서는 낮은 부분만 짧게 내는 경우가 많아요(반3성).',
+         ex: [['好', 'hǎo', '좋다'], ['你', 'nǐ', '너'], ['水', 'shuǐ', '물']] },
+    4: { name: '4성', mark: 'ˋ', color: '#1c7ed6',
+         desc: '가장 높은 곳에서 아래로 뚝 떨어져요.',
+         tip: '"안 돼!" 하고 단호하게 말할 때처럼 짧고 힘 있게 떨어뜨려요.',
+         ex: [['是', 'shì', '~이다'], ['去', 'qù', '가다'], ['大', 'dà', '크다']] },
+  };
+
+  // 퀴즈에 쓰는 낱글자 (한 글자에 성조가 하나뿐인 쉬운 글자 위주)
+  const WORDS = [
+    { c: '妈', p: 'mā', t: 1, m: '엄마' }, { c: '八', p: 'bā', t: 1, m: '여덟' },
+    { c: '书', p: 'shū', t: 1, m: '책' },  { c: '天', p: 'tiān', t: 1, m: '하늘' },
+    { c: '飞', p: 'fēi', t: 1, m: '날다' }, { c: '花', p: 'huā', t: 1, m: '꽃' },
+    { c: '三', p: 'sān', t: 1, m: '셋' },  { c: '听', p: 'tīng', t: 1, m: '듣다' },
+
+    { c: '麻', p: 'má', t: 2, m: '삼(식물)' }, { c: '茶', p: 'chá', t: 2, m: '차' },
+    { c: '来', p: 'lái', t: 2, m: '오다' },   { c: '人', p: 'rén', t: 2, m: '사람' },
+    { c: '学', p: 'xué', t: 2, m: '배우다' }, { c: '门', p: 'mén', t: 2, m: '문' },
+    { c: '鱼', p: 'yú', t: 2, m: '물고기' },  { c: '十', p: 'shí', t: 2, m: '열' },
+
+    { c: '马', p: 'mǎ', t: 3, m: '말(동물)' }, { c: '好', p: 'hǎo', t: 3, m: '좋다' },
+    { c: '水', p: 'shuǐ', t: 3, m: '물' },    { c: '你', p: 'nǐ', t: 3, m: '너' },
+    { c: '买', p: 'mǎi', t: 3, m: '사다' },   { c: '雨', p: 'yǔ', t: 3, m: '비' },
+    { c: '五', p: 'wǔ', t: 3, m: '다섯' },    { c: '狗', p: 'gǒu', t: 3, m: '개' },
+
+    { c: '骂', p: 'mà', t: 4, m: '꾸짖다' }, { c: '爸', p: 'bà', t: 4, m: '아빠' },
+    { c: '是', p: 'shì', t: 4, m: '~이다' }, { c: '去', p: 'qù', t: 4, m: '가다' },
+    { c: '大', p: 'dà', t: 4, m: '크다' },   { c: '卖', p: 'mài', t: 4, m: '팔다' },
+    { c: '四', p: 'sì', t: 4, m: '넷' },     { c: '肉', p: 'ròu', t: 4, m: '고기' },
+  ];
+  const MA_SET = ['妈', '麻', '马', '骂'];   // 개념 설명에 쓰는 글자 (사전/사후 퀴즈에서는 제외)
+
+  // 성조 변화 확인 문제
+  const SANDHI_QUESTIONS = [
+    { id: 'sandhi-1', kind: 'sandhi', say: '老虎', show: '老虎', pinyin: 'lǎohǔ (호랑이)',
+      prompt: '老虎에서 앞 글자 老 lǎo는 실제로 몇 성으로 읽을까요?', answer: 2,
+      explain: '3성 + 3성이 이어지면 앞의 3성이 <b>2성</b>으로 바뀌어요. 그래서 실제로는 <b>láo hǔ</b>처럼 들려요. (병음 표기는 lǎohǔ 그대로예요.)' },
+    { id: 'sandhi-2', kind: 'sandhi', say: '不去', show: '不去', pinyin: 'bù + qù (안 가다)',
+      prompt: '不去에서 不는 실제로 몇 성으로 읽을까요?', answer: 2,
+      explain: '去 qù가 <b>4성</b>이라서, 앞의 不 bù가 <b>2성 bú</b>로 바뀌어요. → <b>bú qù</b>' },
+    { id: 'sandhi-3', kind: 'sandhi', say: '不来', show: '不来', pinyin: 'bù + lái (안 오다)',
+      prompt: '不来에서 不는 실제로 몇 성으로 읽을까요?', answer: 4,
+      explain: '来 lái는 2성이에요. 不는 뒤에 <b>4성이 올 때만</b> 바뀌니까, 여기서는 원래대로 <b>4성 bù</b>예요. → <b>bù lái</b>' },
+  ];
+
+  const STAGES = [
+    { key: 'intro',    label: '시작' },
+    { key: 'pretest',  label: '사전 퀴즈' },
+    { key: 'concept',  label: '성조란?' },
+    { key: 'tones',    label: '4가지 성조' },
+    { key: 'practice', label: '연습' },
+    { key: 'sandhi',   label: '성조 변화' },
+    { key: 'posttest', label: '확인 퀴즈' },
+    { key: 'reflect',  label: '소감' },
+    { key: 'result',   label: '결과' },
+  ];
+
+  /* ------------------------------------------------------------------
+     2. 상태 & 도구 함수
+     ------------------------------------------------------------------ */
+  const app = document.getElementById('app');
+  const state = {
+    session: makeId(),
+    name: '',
+    stageIdx: 0,
+    stageStart: 0,
+    plays: 0,          // 현재 단계에서 소리 재생 횟수
+    sets: null,        // 사전/연습/사후 문항
+    results: { pretest: [], practice: [], sandhi: [], posttest: [] },
+    reflection: null,
+  };
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+  const $ = sel => app.querySelector(sel);
+  const $$ = sel => Array.from(app.querySelectorAll(sel));
+
+  /* ------------------------------------------------------------------
+     3. 중국어 음성 (브라우저 내장 Web Speech API)
+     ------------------------------------------------------------------ */
+  const tts = { supported: 'speechSynthesis' in window, voice: null };
+
+  function pickVoice() {
+    if (!tts.supported) return;
+    const voices = speechSynthesis.getVoices();
+    const lang = v => (v.lang || '').replace('_', '-').toLowerCase();
+    // 표준 중국어(보통화) 우선. zh-HK(광둥어)는 사용하지 않음
+    tts.voice =
+      voices.find(v => lang(v) === 'zh-cn') ||
+      voices.find(v => lang(v).startsWith('zh-cn') || lang(v).startsWith('cmn')) ||
+      voices.find(v => lang(v) === 'zh-tw') ||
+      null;
+    const info = document.getElementById('voiceInfo');
+    if (info) info.innerHTML = voiceInfoText();
+  }
+  if (tts.supported) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+
+  function speak(text, rate = 0.75) {
+    if (!tts.supported) return;
+    state.plays++;
+    speechSynthesis.cancel();
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      if (tts.voice) u.voice = tts.voice;
+      u.rate = rate;
+      speechSynthesis.speak(u);
+    }, 60);
+  }
+
+  function voiceInfoText() {
+    if (!tts.supported) return '⚠️ 이 브라우저는 음성 기능을 지원하지 않아요. Chrome이나 Edge를 사용해 주세요.';
+    if (!tts.voice) return '⚠️ 중국어 음성을 찾지 못했어요. 소리가 안 나면 Chrome / Edge / Safari 최신 버전을 사용해 주세요.';
+    return `✅ 사용 음성: ${esc(tts.voice.name)}`;
+  }
+
+  /* ------------------------------------------------------------------
+     4. 음높이 그래프 (5단계 음높이: 1 = 가장 낮음, 5 = 가장 높음)
+        1성 55 / 2성 35 / 3성 214 / 4성 51
+     ------------------------------------------------------------------ */
+  const Y = level => 10 + (5 - level) * 20;
+  const CONTOUR_PATH = {
+    1: `M20 ${Y(5)} L105 ${Y(5)}`,
+    2: `M20 ${Y(3)} L105 ${Y(5)}`,
+    3: `M20 ${Y(2)} Q48 118 105 ${Y(4)}`,
+    4: `M20 ${Y(5)} L105 ${Y(1)}`,
+  };
+
+  function contourSVG(tone, { animate = false, mini = false } = {}) {
+    const T = TONES[tone];
+    let grid = '';
+    if (!mini) {
+      for (let l = 1; l <= 5; l++) {
+        grid += `<line class="grid" x1="14" x2="112" y1="${Y(l)}" y2="${Y(l)}"/>` +
+                `<text class="lvl" x="2" y="${Y(l) + 3}">${l}</text>`;
+      }
+    }
+    return `<svg class="contour${mini ? ' mini' : ''}" viewBox="0 0 120 100" role="img" aria-label="${T.name} 음높이 그래프">` +
+           `${grid}<path class="tone${animate ? ' draw' : ''}" pathLength="1" d="${CONTOUR_PATH[tone]}" stroke="${T.color}"/></svg>`;
+  }
+
+  function redraw(svg) {
+    if (!svg) return;
+    const p = svg.querySelector('path.tone');
+    p.classList.remove('draw');
+    void p.getBoundingClientRect();   // 애니메이션 다시 시작
+    p.classList.add('draw');
+  }
+
+  /* ------------------------------------------------------------------
+     5. Supabase 기록
+     ------------------------------------------------------------------ */
+  const CONFIG = window.APP_CONFIG || {};
+  const TABLE = CONFIG.TABLE || 'tone_responses';
+  const configured =
+    typeof CONFIG.SUPABASE_URL === 'string' && CONFIG.SUPABASE_URL.startsWith('https://') &&
+    typeof CONFIG.SUPABASE_KEY === 'string' && CONFIG.SUPABASE_KEY.length > 20 &&
+    !/YOUR-/.test(CONFIG.SUPABASE_URL + CONFIG.SUPABASE_KEY);
+
+  let sb = null;
+  try {
+    if (configured && window.supabase) {
+      sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
+        auth: { persistSession: false },
+      });
+    }
+  } catch (e) { console.error('Supabase 연결 실패', e); }
+
+  const statusEl = document.getElementById('saveStatus');
+  let pending = 0;
+  function setStatus(kind, msg) {
+    statusEl.hidden = false;
+    statusEl.className = 'save-status ' + kind;
+    statusEl.textContent = {
+      saving: '기록 저장 중…',
+      ok: '✓ 학습 기록 저장됨',
+      err: '⚠ 기록 저장 실패' + (msg ? ` (${msg})` : ''),
+      off: '⚠ Supabase 미설정: 기록이 저장되지 않아요',
+    }[kind];
+  }
+
+  async function logEvent(row) {
+    const record = {
+      session_id: state.session,
+      learner_name: state.name || null,
+      stage: row.stage,
+      question_id: row.question_id ?? null,
+      prompt: row.prompt ?? null,
+      correct_answer: row.correct_answer ?? null,
+      learner_answer: row.learner_answer ?? null,
+      is_correct: row.is_correct ?? null,
+      response_ms: row.response_ms != null ? Math.round(row.response_ms) : null,
+      detail: row.detail ?? null,
+    };
+    if (!sb) { setStatus('off'); console.info('[기록]', record); return; }
+    pending++;
+    setStatus('saving');
+    try {
+      const { error } = await sb.from(TABLE).insert(record);
+      if (error) throw error;
+      if (--pending === 0) setStatus('ok');
+    } catch (e) {
+      pending--;
+      console.error('기록 저장 실패', e);
+      setStatus('err', e.message || '');
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     6. 진행 표시 & 단계 이동
+     ------------------------------------------------------------------ */
+  function renderProgress() {
+    document.getElementById('steps').innerHTML = STAGES.map((s, i) =>
+      `<span class="${i < state.stageIdx ? 'done' : i === state.stageIdx ? 'now' : ''}" title="${s.label}"></span>`
+    ).join('');
+    document.getElementById('stepLabel').textContent =
+      `${state.stageIdx + 1} / ${STAGES.length} · ${STAGES[state.stageIdx].label}`;
+  }
+
+  function goto(idx) {
+    const prev = STAGES[state.stageIdx];
+    if (state.stageStart && state.name) {
+      logEvent({
+        stage: 'stage_time', question_id: prev.key,
+        response_ms: performance.now() - state.stageStart,
+        detail: { plays: state.plays },
+      });
+    }
+    if (tts.supported) speechSynthesis.cancel();
+    state.stageIdx = idx;
+    state.stageStart = performance.now();
+    state.plays = 0;
+    renderProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    RENDER[STAGES[idx].key]();
+  }
+  const next = () => goto(state.stageIdx + 1);
+
+  // data-say 속성이 있는 버튼은 누르면 소리 재생 (+ 같은 카드의 그래프 다시 그리기)
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-say]');
+    if (!b) return;
+    speak(b.dataset.say, b.dataset.rate ? Number(b.dataset.rate) : 0.75);
+    const holder = b.closest('[data-graph]');
+    if (holder) redraw(holder.querySelector('svg.contour'));
+  });
+
+  /* ------------------------------------------------------------------
+     7. 문항 만들기
+     ------------------------------------------------------------------ */
+  function buildSets() {
+    const used = new Set();
+    const pickTone = (t, allowMa) => {
+      const cand = shuffle(WORDS.filter(w => w.t === t && !used.has(w.c) && (allowMa || !MA_SET.includes(w.c))));
+      used.add(cand[0].c);
+      return cand[0];
+    };
+    const fiveTones = () => shuffle([1, 2, 3, 4, 1 + Math.floor(Math.random() * 4)]);
+    const qWord = (stage, i, w, kind) => ({
+      id: `${stage}-${i + 1}`, kind, word: w, say: w.c, answer: w.t, label: `${w.c} ${w.p} (${w.m})`,
+    });
+
+    const pre = fiveTones().map(t => pickTone(t, false)).map((w, i) => qWord('pretest', i, w, 'listen'));
+    const post = fiveTones().map(t => pickTone(t, false)).map((w, i) => qWord('posttest', i, w, 'listen'));
+    const kinds = shuffle(['listen', 'listen', 'listen', 'listen', 'listen', 'listen', 'visual', 'visual', 'visual', 'visual']);
+    const practiceTones = shuffle([1, 2, 3, 4, 1, 2, 3, 4, 1 + Math.floor(Math.random() * 4), 1 + Math.floor(Math.random() * 4)]);
+    const practice = practiceTones.map(t => pickTone(t, true)).map((w, i) => qWord('practice', i, w, kinds[i]));
+    return { pre, practice, post };
+  }
+
+  /* ------------------------------------------------------------------
+     8. 퀴즈 진행기 (사전 / 연습 / 성조 변화 / 사후 공통)
+     ------------------------------------------------------------------ */
+  function runQuiz({ stage, title, intro, questions, feedback, onDone }) {
+    let i = 0;
+    const results = state.results[stage];
+
+    function questionBody(q) {
+      if (q.kind === 'visual') {
+        return `<p class="q-prompt">이 병음의 성조는 몇 성일까요?</p>
+                <div class="pinyin-big">${q.word.p}</div>
+                <p class="muted small">모음 위의 부호 모양을 잘 보세요.</p>`;
+      }
+      if (q.kind === 'sandhi') {
+        return `<p class="q-prompt">${q.prompt}</p>
+                <div class="sandhi-word">${q.show}</div>
+                <p class="muted">${q.pinyin}</p>
+                <div class="row center">
+                  <button class="play-big" data-say="${q.say}" aria-label="듣기">🔊</button>
+                  <button class="btn ghost small" data-say="${q.say}" data-rate="0.5">천천히 듣기</button>
+                </div>`;
+      }
+      return `<p class="q-prompt">소리를 듣고 몇 성인지 골라 보세요.</p>
+              <div class="row center">
+                <button class="play-big" data-say="${q.say}" aria-label="듣기">🔊</button>
+                <button class="btn ghost small" data-say="${q.say}" data-rate="0.5">천천히 듣기</button>
+              </div>`;
+    }
+
+    function feedbackHTML(q, ans, ok) {
+      const t = q.answer;
+      if (q.kind === 'sandhi') {
+        return `<div class="feedback ${ok ? 'ok' : 'no'}">
+                  <b>${ok ? '정답이에요! 🎉' : `아쉬워요. 정답은 ${TONES[t].name}이에요.`}</b>
+                  <p style="margin:8px 0 10px">${q.explain}</p>
+                  <button class="say-btn" data-say="${q.say}">🔊 다시 듣기</button>
+                </div>`;
+      }
+      const w = q.word;
+      const head = ok
+        ? `<b>정답이에요! 🎉</b> ${TONES[t].name}: ${TONES[t].desc}`
+        : `<b>아쉬워요. 정답은 ${TONES[t].name}이에요.</b>`;
+      const compare = ok
+        ? `<div data-graph>${contourSVG(t, { animate: true })}</div>`
+        : `<div class="compare">
+             <div data-graph>${contourSVG(ans, { animate: true })}<div>내가 고른 <b>${TONES[ans].name}</b><br>${TONES[ans].desc}</div></div>
+             <div data-graph>${contourSVG(t, { animate: true })}<div>정답 <b>${TONES[t].name}</b><br>${TONES[t].desc}</div></div>
+           </div>`;
+      return `<div class="feedback ${ok ? 'ok' : 'no'}">
+                <div>${head}</div>
+                <div class="reveal"><span class="hanzi">${w.c}</span><span class="pinyin">${w.p}</span><span class="meaning">${w.m}</span>
+                  <button class="say-btn" data-say="${w.c}">🔊 다시 듣기</button></div>
+                ${compare}
+              </div>`;
+    }
+
+    function show() {
+      const q = questions[i];
+      app.innerHTML = `
+        <section class="card">
+          <div class="quiz-head"><h2>${title}</h2><span class="muted">${i + 1} / ${questions.length}</span></div>
+          ${intro ? `<p class="muted">${intro}</p>` : ''}
+          <div class="q-body">${questionBody(q)}</div>
+          <div class="choices">
+            ${[1, 2, 3, 4].map(t => `<button class="choice" data-t="${t}">${contourSVG(t, { mini: true })}<span>${TONES[t].name} ${TONES[t].mark}</span></button>`).join('')}
+          </div>
+          <div id="fb"></div>
+          <div class="actions"><button id="nextQ" class="btn" hidden>${i + 1 < questions.length ? '다음 문제' : '다음 단계로'}</button></div>
+        </section>`;
+
+      const t0 = performance.now();
+      const playsBefore = state.plays;
+      if (q.kind !== 'visual') setTimeout(() => speak(q.say), 350);
+
+      $$('.choice').forEach(btn => btn.addEventListener('click', () => {
+        const ans = Number(btn.dataset.t);
+        const ok = ans === q.answer;
+        const ms = performance.now() - t0;
+        results.push({ q, ans, ok, ms });
+        logEvent({
+          stage, question_id: q.id,
+          prompt: q.kind === 'sandhi' ? `${q.show} ${q.pinyin}` : q.label,
+          correct_answer: String(q.answer), learner_answer: String(ans),
+          is_correct: ok, response_ms: ms,
+          detail: { kind: q.kind, replays: Math.max(0, state.plays - playsBefore - (q.kind === 'visual' ? 0 : 1)) },
+        });
+        $$('.choice').forEach(b => { b.disabled = true; });
+
+        if (!feedback) {
+          btn.classList.add('picked');
+          setTimeout(advance, 450);
+          return;
+        }
+        btn.classList.add(ok ? 'correct' : 'wrong');
+        if (!ok) $(`.choice[data-t="${q.answer}"]`).classList.add('correct');
+        $('#fb').innerHTML = feedbackHTML(q, ans, ok);
+        if (q.kind === 'visual') speak(q.word.c);
+        const nb = $('#nextQ');
+        nb.hidden = false;
+        nb.addEventListener('click', advance);
+        nb.focus({ preventScroll: true });
+      }));
+    }
+
+    function advance() {
+      i++;
+      if (i < questions.length) show(); else onDone(results);
+    }
+    show();
+  }
+
+  /* ------------------------------------------------------------------
+     9. 각 단계 화면
+     ------------------------------------------------------------------ */
+  const RENDER = {};
+
+  // 9-1. 시작
+  RENDER.intro = () => {
+    app.innerHTML = `
+      ${configured ? '' : `<div class="banner">⚙️ <b>개발자 안내:</b> config.js에 Supabase URL과 키를 넣으면 학습 기록이 저장돼요. (지금은 저장되지 않음)</div>`}
+      <section class="card hero">
+        <div class="hero-hanzi"><span>妈</span><span>麻</span><span>马</span><span>骂</span></div>
+        <h1>처음 만나는 중국어 성조</h1>
+        <p class="muted">같은 <b>ma</b>인데 뜻이 네 가지? 중국어 소리의 높낮이, <b class="accent">성조(声调)</b>를 15분 만에 익혀 봐요.</p>
+        <ul class="goals">
+          <li>성조가 무엇이고 왜 중요한지 설명할 수 있어요.</li>
+          <li>4가지 성조를 듣고 구별할 수 있어요.</li>
+          <li>병음의 성조 부호(ˉ ˊ ˇ ˋ)를 읽을 수 있어요.</li>
+          <li>자주 나오는 성조 변화 규칙 2가지를 알 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>① 소리 확인</h3>
+        <p>스피커나 이어폰을 켜고 버튼을 눌러 중국어 소리가 들리는지 확인해 주세요.</p>
+        <div class="row">
+          <button class="btn ghost" data-say="你好">🔊 你好 (안녕하세요) 들어보기</button>
+          <span id="voiceInfo" class="muted small">${voiceInfoText()}</span>
+        </div>
+        <h3>② 이름(닉네임)</h3>
+        <input id="name" type="text" maxlength="30" placeholder="예: 민지" autocomplete="off">
+        <p class="muted small" style="margin-top:8px">입력한 이름과 퀴즈 응답, 소감은 수업을 개선하기 위해 기록돼요.</p>
+        <div class="actions"><button id="start" class="btn" disabled>시작하기 →</button></div>
+      </section>`;
+
+    const nameInput = $('#name');
+    const startBtn = $('#start');
+    nameInput.addEventListener('input', () => { startBtn.disabled = nameInput.value.trim().length === 0; });
+    nameInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !startBtn.disabled) startBtn.click(); });
+    startBtn.addEventListener('click', () => {
+      state.name = nameInput.value.trim().slice(0, 30);
+      state.sets = buildSets();
+      logEvent({
+        stage: 'start',
+        detail: { voice: tts.voice ? tts.voice.name : null, user_agent: navigator.userAgent, screen: `${screen.width}x${screen.height}` },
+      });
+      next();
+    });
+  };
+
+  // 9-2. 사전 퀴즈
+  RENDER.pretest = () => {
+    runQuiz({
+      stage: 'pretest', title: '사전 퀴즈',
+      intro: '배우기 전에 지금 실력을 살짝 확인해요. 아직 몰라도 괜찮으니 <b>느낌대로</b> 골라 보세요. (정답은 마지막에 알려 줄게요)',
+      questions: state.sets.pre, feedback: false, onDone: next,
+    });
+  };
+
+  // 9-3. 성조란?
+  RENDER.concept = () => {
+    const ma = WORDS.filter(w => MA_SET.includes(w.c));
+    app.innerHTML = `
+      <section class="card">
+        <h2>성조(声调)란?</h2>
+        <p>중국어의 모든 음절에는 <b>목소리 높낮이의 모양</b>이 붙어 있어요. 이것을 <b class="accent">성조</b>라고 해요.</p>
+        <p>한국어에서는 "밥 먹었어?"와 "밥 먹었어."처럼 높낮이가 <b>말투</b>만 바꾸지만,
+           중국어에서는 높낮이가 <b>단어의 뜻 자체</b>를 바꿔요.</p>
+        <p>아래 네 글자는 모두 <b>ma</b>로 소리 나지만 성조가 달라서 뜻이 완전히 달라요. <b>하나씩 눌러서 들어 보세요.</b></p>
+        <div class="grid4">
+          ${ma.map(w => `
+            <button class="ma-card" data-graph data-say="${w.c}" style="border-color:${TONES[w.t].color}55">
+              <div class="hanzi" style="color:${TONES[w.t].color}">${w.c}</div>
+              <div class="pinyin">${w.p}</div>
+              <div class="meaning">${w.m}</div>
+              ${contourSVG(w.t, { animate: true })}
+              <div class="small" style="font-weight:700;color:${TONES[w.t].color}">${TONES[w.t].name}</div>
+            </button>`).join('')}
+        </div>
+        <p style="margin-top:16px">재미있는 문장도 들어 볼까요?
+          <button class="say-btn zh" data-say="妈妈骂马吗？" data-rate="0.6">🔊 妈妈骂马吗？</button>
+          <span class="muted small">māma mà mǎ ma? — 엄마가 말을 꾸짖나요?</span></p>
+      </section>
+
+      <section class="card">
+        <h3>음높이 그래프 읽는 법</h3>
+        <p>세로축은 목소리 높이(<b>1 = 가장 낮음, 5 = 가장 높음</b>), 가로축은 시간이에요.
+           선이 움직이는 모양 그대로 목소리를 움직이면 돼요.</p>
+        <h3>병음의 성조 부호</h3>
+        <p>병음(중국어 발음을 알파벳으로 적은 것)의 모음 위에 붙은 부호가 그래프 모양과 닮았어요.</p>
+        <div class="grid4">
+          ${[1, 2, 3, 4].map(t => `<div class="ma-card" style="cursor:default"><div class="pinyin-big" style="font-size:40px;color:${TONES[t].color}">${['', 'ā', 'á', 'ǎ', 'à'][t]}</div><div class="small"><b>${TONES[t].name}</b> ${TONES[t].mark}</div></div>`).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>✋ 잠깐 확인!</h3>
+        <p>중국어에서 성조가 바뀌면 무엇이 바뀔까요?</p>
+        <div class="check-opts" id="check">
+          <button class="opt" data-i="0">말투나 감정만 살짝 바뀐다</button>
+          <button class="opt" data-i="1">단어의 뜻이 바뀐다</button>
+          <button class="opt" data-i="2">소리의 크기가 바뀐다</button>
+        </div>
+        <p id="checkFb" style="margin-top:12px"></p>
+        <div class="actions"><button id="go" class="btn" disabled>4가지 성조 자세히 보기 →</button></div>
+      </section>`;
+
+    const t0 = performance.now();
+    let answered = false;
+    $$('#check .opt').forEach(o => o.addEventListener('click', () => {
+      const i = Number(o.dataset.i);
+      const ok = i === 1;
+      if (!answered) {
+        answered = true;
+        logEvent({ stage: 'concept', question_id: 'concept-check', prompt: '성조가 바뀌면 무엇이 바뀌나?',
+                   correct_answer: '단어의 뜻', learner_answer: o.textContent.trim(), is_correct: ok,
+                   response_ms: performance.now() - t0 });
+      }
+      $$('#check .opt').forEach(b => { b.disabled = true; });
+      o.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) $('#check .opt[data-i="1"]').classList.add('correct');
+      $('#checkFb').innerHTML = ok
+        ? '✅ 맞아요! 妈(엄마)와 马(말)처럼, 성조가 다르면 다른 단어예요.'
+        : '💡 중국어에서는 성조가 <b>뜻</b>을 바꿔요. 妈 mā(엄마)와 马 mǎ(말)는 완전히 다른 단어예요.';
+      $('#go').disabled = false;
+    }));
+    $('#go').addEventListener('click', next);
+  };
+
+  // 9-4. 4가지 성조 자세히
+  RENDER.tones = () => {
+    app.innerHTML = `
+      <section class="card">
+        <h2>4가지 성조 자세히 보기</h2>
+        <p class="muted">그래프를 누르거나 예시 단어를 눌러 들어 보고, <b>소리 내어 따라 해 보세요.</b> 목소리를 그래프 모양대로 움직이는 게 핵심이에요.</p>
+        <div class="grid2">
+          ${[1, 2, 3, 4].map(t => {
+            const T = TONES[t];
+            return `
+            <div class="tone-card" data-graph style="border-color:${T.color}66">
+              <div class="tone-head">
+                <span class="tone-name" style="color:${T.color}">${T.name}</span>
+                <span class="tone-mark" style="color:${T.color}">${T.mark}</span>
+              </div>
+              <div style="cursor:pointer" data-say="${T.ex[0][0]}">${contourSVG(t, { animate: true })}</div>
+              <p style="margin:6px 0 4px"><b>${T.desc}</b></p>
+              <p class="small muted">${T.tip}</p>
+              <div class="chips">
+                ${T.ex.map(([c, p, m]) => `<button class="chip" data-say="${c}"><span class="zh">${c}</span>${p} · ${m}</button>`).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>보너스: 경성(轻声) — 가볍고 짧게</h3>
+        <p>두 번째 글자를 <b>힘을 빼고 짧게</b>, 앞 글자에 붙이듯 발음하는 소리예요. 병음에는 부호를 붙이지 않아요.</p>
+        <div class="chips">
+          <button class="chip" data-say="妈妈"><span class="zh">妈妈</span>māma · 엄마</button>
+          <button class="chip" data-say="爸爸"><span class="zh">爸爸</span>bàba · 아빠</button>
+          <button class="chip" data-say="你们"><span class="zh">你们</span>nǐmen · 너희</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>성조 하나 차이로 "사다 ↔ 팔다"가 바뀌어요!</h3>
+        <div class="pair">
+          <button class="ma-card" data-graph data-say="买">
+            <div class="hanzi" style="color:${TONES[3].color}">买</div><div class="pinyin">mǎi</div><div class="meaning">사다 (3성)</div>
+            ${contourSVG(3, { animate: true })}
+          </button>
+          <button class="ma-card" data-graph data-say="卖">
+            <div class="hanzi" style="color:${TONES[4].color}">卖</div><div class="pinyin">mài</div><div class="meaning">팔다 (4성)</div>
+            ${contourSVG(4, { animate: true })}
+          </button>
+        </div>
+        <div class="actions"><button id="go" class="btn">연습 문제 풀기 →</button></div>
+      </section>`;
+    $('#go').addEventListener('click', next);
+  };
+
+  // 9-5. 연습
+  RENDER.practice = () => {
+    runQuiz({
+      stage: 'practice', title: '연습 문제',
+      intro: '듣기 문제와 병음 보기 문제가 섞여 나와요. 틀려도 괜찮아요. 바로 그래프로 비교해서 설명해 줄게요.',
+      questions: state.sets.practice, feedback: true, onDone: next,
+    });
+  };
+
+  // 9-6. 성조 변화
+  RENDER.sandhi = () => {
+    const ex = (say, pinyinHTML, note) =>
+      `<button class="ex" data-say="${say}"><span class="zh">${say}</span>${pinyinHTML}<small>${note}</small></button>`;
+    app.innerHTML = `
+      <section class="card">
+        <h2>성조 변화(变调): 붙여 읽으면 바뀌는 규칙 2가지</h2>
+        <p>글자 하나씩은 원래 성조대로 읽지만, 단어 안에서 이어 읽으면 <b>더 편하게 발음하려고</b> 성조가 바뀌는 경우가 있어요.
+           처음 배울 때 꼭 알아야 할 두 가지만 볼게요.</p>
+
+        <div class="rule">
+          <div class="formula">규칙 ① 3성 + 3성 → <span style="color:${TONES[2].color}">2성</span> + 3성</div>
+          <p class="small muted">낮게 눌렀다 올리는 3성을 두 번 연달아 하기 힘들어서, 앞의 3성을 2성처럼 올려 읽어요. (병음 표기는 그대로)</p>
+          <div class="ex-row">
+            ${ex('你好', 'nǐ hǎo', '→ 실제 발음 <b>ní</b> hǎo · 안녕하세요')}
+            ${ex('很好', 'hěn hǎo', '→ 실제 발음 <b>hén</b> hǎo · 아주 좋다')}
+            ${ex('水果', 'shuǐguǒ', '→ 실제 발음 <b>shuí</b>guǒ · 과일')}
+          </div>
+        </div>
+
+        <div class="rule">
+          <div class="formula">규칙 ② 不 bù + 4성 → <span style="color:${TONES[2].color}">bú</span> + 4성</div>
+          <p class="small muted">不(아니다)는 원래 4성이지만, <b>뒤에 4성이 오면</b> 2성 bú로 바뀌어요. 1·2·3성 앞에서는 그대로 bù예요.</p>
+          <div class="ex-row">
+            ${ex('不是', '<b>bú</b> shì', '뒤가 4성 → bú · ~이 아니다')}
+            ${ex('不对', '<b>bú</b> duì', '뒤가 4성 → bú · 틀리다')}
+            ${ex('不吃', 'bù chī', '뒤가 1성 → 그대로 bù · 안 먹다')}
+            ${ex('不好', 'bù hǎo', '뒤가 3성 → 그대로 bù · 좋지 않다')}
+          </div>
+        </div>
+        <div class="actions"><button id="go" class="btn">확인 문제 3개 풀기 →</button></div>
+      </section>`;
+    $('#go').addEventListener('click', () => {
+      runQuiz({
+        stage: 'sandhi', title: '성조 변화 확인',
+        intro: '이어 읽을 때 <b>실제로 소리 나는</b> 성조를 골라 보세요.',
+        questions: SANDHI_QUESTIONS, feedback: true, onDone: next,
+      });
+    });
+  };
+
+  // 9-7. 사후(확인) 퀴즈
+  RENDER.posttest = () => {
+    runQuiz({
+      stage: 'posttest', title: '확인 퀴즈',
+      intro: '처음 풀었던 사전 퀴즈와 같은 방식이에요. 얼마나 늘었는지 확인해 봐요! (새로운 글자가 나와요)',
+      questions: state.sets.post, feedback: false, onDone: next,
+    });
+  };
+
+  // 9-8. 소감
+  RENDER.reflect = () => {
+    app.innerHTML = `
+      <section class="card">
+        <h2>마지막으로, 소감을 들려주세요 📝</h2>
+
+        <h3>1. 오늘 배운 성조를 얼마나 이해했나요?</h3>
+        <div class="scale" id="understanding">
+          ${[1, 2, 3, 4, 5].map(n => `<button data-v="${n}">${n}</button>`).join('')}
+        </div>
+        <div class="scale-labels"><span>전혀 모르겠어요</span><span>확실히 알겠어요</span></div>
+
+        <h3>2. 가장 헷갈렸던 성조는?</h3>
+        <div class="scale" id="hardest">
+          ${[1, 2, 3, 4].map(t => `<button data-v="${t}성">${TONES[t].name}</button>`).join('')}
+          <button data-v="없음">다 괜찮았어요</button>
+        </div>
+
+        <h3>3. 가장 도움이 된 부분은?</h3>
+        <div class="scale" id="helpful">
+          <button data-v="음높이 그래프">음높이 그래프</button>
+          <button data-v="소리 듣기">소리 듣기</button>
+          <button data-v="연습 문제 피드백">연습 문제 피드백</button>
+          <button data-v="성조 변화 규칙">성조 변화 규칙</button>
+        </div>
+
+        <h3>4. 한 줄 소감 (선택)</h3>
+        <textarea id="comment" maxlength="500" placeholder="예: 2성이랑 3성이 비슷하게 들렸는데 그래프로 보니까 차이를 알겠어요!"></textarea>
+
+        <div class="actions"><button id="submit" class="btn" disabled>제출하고 결과 보기 →</button></div>
+      </section>`;
+
+    const answers = {};
+    ['understanding', 'hardest', 'helpful'].forEach(group => {
+      $$(`#${group} button`).forEach(b => b.addEventListener('click', () => {
+        $$(`#${group} button`).forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        answers[group] = b.dataset.v;
+        $('#submit').disabled = !(answers.understanding && answers.hardest && answers.helpful);
+      }));
+    });
+    $('#submit').addEventListener('click', () => {
+      const comment = $('#comment').value.trim();
+      state.reflection = { understanding: Number(answers.understanding), hardest: answers.hardest, helpful: answers.helpful, comment };
+      logEvent({ stage: 'reflection', question_id: 'reflection', learner_answer: comment || null, detail: state.reflection });
+      const r = state.results;
+      const score = arr => arr.filter(x => x.ok).length;
+      logEvent({
+        stage: 'complete', question_id: 'summary',
+        detail: {
+          pre_score: score(r.pretest), post_score: score(r.posttest),
+          practice_score: score(r.practice), sandhi_score: score(r.sandhi),
+          total_questions: { pre: r.pretest.length, post: r.posttest.length, practice: r.practice.length, sandhi: r.sandhi.length },
+        },
+      });
+      next();
+    });
+  };
+
+  // 9-9. 결과
+  RENDER.result = () => {
+    const r = state.results;
+    const score = arr => arr.filter(x => x.ok).length;
+    const pre = score(r.pretest), post = score(r.posttest);
+    const pracPct = r.practice.length ? Math.round(100 * score(r.practice) / r.practice.length) : 0;
+
+    // 성조별 정답률 (연습 + 확인 퀴즈)
+    const byTone = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+    [...r.practice, ...r.posttest].forEach(x => { byTone[x.q.answer][1]++; if (x.ok) byTone[x.q.answer][0]++; });
+    const pct = t => byTone[t][1] ? Math.round(100 * byTone[t][0] / byTone[t][1]) : null;
+    const weak = [1, 2, 3, 4].filter(t => pct(t) !== null && pct(t) < 70);
+
+    const msg = post > pre ? `사전 퀴즈보다 <b>${post - pre}문제</b> 더 맞혔어요. 성조를 듣는 귀가 생기기 시작했어요! 👏`
+      : post === pre && post >= 4 ? '처음부터 잘했고, 끝까지 잘 유지했어요! 👏'
+      : '성조는 처음엔 누구나 어려워요. 아래 복습 카드로 한 번 더 들어 보세요. 💪';
+
+    app.innerHTML = `
+      <section class="card" style="text-align:center">
+        <h2>${esc(state.name)}님, 수고했어요! 🎉</h2>
+        <div class="scores">
+          <div class="score-box"><div class="muted small">사전 퀴즈</div><div class="num">${pre}<span class="small muted"> / ${r.pretest.length}</span></div></div>
+          <div class="arrow">→</div>
+          <div class="score-box"><div class="muted small">확인 퀴즈</div><div class="num">${post}<span class="small muted"> / ${r.posttest.length}</span></div></div>
+        </div>
+        <p style="margin-top:12px">${msg}</p>
+        <p class="muted small">연습 문제 정답률 ${pracPct}% · 성조 변화 ${score(r.sandhi)} / ${r.sandhi.length}</p>
+      </section>
+
+      <section class="card">
+        <h3>성조별 정답률 (연습 + 확인 퀴즈)</h3>
+        <div class="bars">
+          ${[1, 2, 3, 4].map(t => `
+            <div class="bar-row">
+              <b style="color:${TONES[t].color}">${TONES[t].name}</b>
+              <div class="bar-track"><div class="bar-fill" style="width:0;background:${TONES[t].color}" data-w="${pct(t) ?? 0}"></div></div>
+              <span class="small">${pct(t) === null ? '-' : pct(t) + '%'}</span>
+            </div>`).join('')}
+        </div>
+        ${weak.length ? `<p style="margin-top:10px">💡 <b>${weak.map(t => TONES[t].name).join(', ')}</b>을(를) 조금 더 들어 보면 좋겠어요.</p>
+          <div class="chips">${weak.flatMap(t => TONES[t].ex.map(([c, p, m]) => `<button class="chip" data-say="${c}"><span class="zh">${c}</span>${p} · ${m}</button>`)).join('')}</div>` : ''}
+      </section>
+
+      <section class="card">
+        <h3>📌 오늘의 복습 카드</h3>
+        <ul class="summary-list">
+          <li>성조는 <b>단어의 뜻</b>을 바꾸는 소리의 높낮이예요. (妈 mā 엄마 / 马 mǎ 말)</li>
+          ${[1, 2, 3, 4].map(t => `<li><b style="color:${TONES[t].color}">${TONES[t].name} ${TONES[t].mark}</b> ${TONES[t].desc}</li>`).join('')}
+          <li>경성은 부호 없이 <b>가볍고 짧게</b>. (妈妈 māma)</li>
+          <li>3성 + 3성 → 앞 글자는 <b>2성</b>으로. (你好 → ní hǎo)</li>
+          <li>不 + 4성 → <b>bú</b>. (不是 bú shì)</li>
+        </ul>
+        <div class="actions"><button id="again" class="btn ghost">처음부터 다시 하기</button></div>
+      </section>`;
+
+    requestAnimationFrame(() => setTimeout(() => {
+      $$('.bar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+    }, 50));
+    $('#again').addEventListener('click', () => location.reload());
+  };
+
+  /* ------------------------------------------------------------------
+     10. 시작
+     ------------------------------------------------------------------ */
+  renderProgress();
+  RENDER.intro();
+  if (!configured) setStatus('off');
+})();
+
+  </script>
+</body>
+</html>
